@@ -9,8 +9,8 @@ class FontConfig:
     """Configuration for font building."""
 
     # Font naming
-    family_name: str = "JetBrainsLxgwNerdMono"
-    family_name_compact: str = "JetBrainsLxgwNerdMono"
+    family_name: str = "MapleBright"
+    family_name_compact: str = "MapleBright"
     version: str = "1.0"
 
     # Glyph width configuration (2:1 ratio)
@@ -45,11 +45,11 @@ class FontConfig:
     def __post_init__(self):
         if not self.weight_mapping:
             self.weight_mapping = {
-                "Regular": ("JetBrainsMonoNLNerdFontMono-Regular.ttf", "Regular"),
-                "Medium": ("JetBrainsMonoNLNerdFontMono-Medium.ttf", "Medium"),
-                "Italic": ("JetBrainsMonoNLNerdFontMono-Italic.ttf", "Italic"),
+                "Regular": ("MapleMono-NF-Regular.ttf", "Regular"),
+                "Medium": ("MapleMono-NF-Medium.ttf", "Medium"),
+                "Italic": ("MapleMono-NF-Italic.ttf", "Italic"),
                 "MediumItalic": (
-                    "JetBrainsMonoNLNerdFontMono-MediumItalic.ttf",
+                    "MapleMono-NF-MediumItalic.ttf",
                     "Medium Italic",
                 ),
             }
