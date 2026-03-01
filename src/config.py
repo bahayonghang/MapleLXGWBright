@@ -39,17 +39,18 @@ class FontConfig:
         (0xFE30, 0xFE4F),  # CJK Compatibility Forms
     )
 
-    # Weight mapping: style -> (source_file, display_name)
-    weight_mapping: Dict[str, Tuple[str, str]] = field(default_factory=dict)
+    # Weight mapping: style -> (en_source_file, cn_source_file, display_name)
+    weight_mapping: Dict[str, Tuple[str, str, str]] = field(default_factory=dict)
 
     def __post_init__(self):
         if not self.weight_mapping:
             self.weight_mapping = {
-                "Regular": ("MapleMono-NF-Regular.ttf", "Regular"),
-                "Medium": ("MapleMono-NF-Medium.ttf", "Medium"),
-                "Italic": ("MapleMono-NF-Italic.ttf", "Italic"),
+                "Regular": ("MapleMono-NF-Regular.ttf", "LXGWBrightGB-Regular.ttf", "Regular"),
+                "Medium": ("MapleMono-NF-Medium.ttf", "LXGWBrightGB-Medium.ttf", "Medium"),
+                "Italic": ("MapleMono-NF-Italic.ttf", "LXGWBrightGB-Italic.ttf", "Italic"),
                 "MediumItalic": (
                     "MapleMono-NF-MediumItalic.ttf",
+                    "LXGWBrightGB-MediumItalic.ttf",
                     "Medium Italic",
                 ),
             }

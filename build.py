@@ -64,7 +64,7 @@ def build_single_font(
     center_cjk_glyphs(merged_font, config)
 
     # Update font names
-    style_display = config.weight_mapping[style][1]
+    style_display = config.weight_mapping[style][2]
     postscript_name = f"{config.family_name_compact}-{style}"
 
     print("  Updating font metadata...")
@@ -135,8 +135,9 @@ Examples:
     parser.add_argument(
         "--cn-font",
         type=str,
-        default="LXGWWenKaiMonoGBScreen.ttf",
-        help="Chinese font filename (default: LXGWWenKaiMonoGBScreen.ttf)",
+        default=None,
+        help="[Deprecated] Override CN font for all styles. "
+        "If not set, each style uses its mapped CN font from config.",
     )
 
     args = parser.parse_args()
@@ -153,17 +154,23 @@ Examples:
             print(f"Error: Invalid style '{style}'. Valid styles: {valid_styles}")
             sys.exit(1)
 
-    # Check source fonts exist
-    cn_font_path = args.fonts_dir / args.cn_font
-    if not cn_font_path.exists():
-        print(f"Error: CN font not found: {cn_font_path}")
-        sys.exit(1)
+    # Deprecated --cn-font override
+    if args.cn_font is not None:
+        print(f"Warning: --cn-font is deprecated. Each style now maps to its own CN font.")
+        print(f"  Overriding all CN fonts with: {args.cn_font}")
 
+    # Check source fonts exist
     for style in styles:
-        jb_font_file = config.weight_mapping[style][0]
-        jb_font_path = args.fonts_dir / jb_font_file
-        if not jb_font_path.exists():
-            print(f"Error: JetBrains font not found: {jb_font_path}")
+        en_font_file = config.weight_mapping[style][0]
+        en_font_path = args.fonts_dir / en_font_file
+        if not en_font_path.exists():
+            print(f"Error: EN font not found: {en_font_path}")
+            sys.exit(1)
+
+        cn_font_file = args.cn_font if args.cn_font else config.weight_mapping[style][1]
+        cn_font_path = args.fonts_dir / cn_font_file
+        if not cn_font_path.exists():
+            print(f"Error: CN font not found: {cn_font_path}")
             sys.exit(1)
 
     # Create output directory
@@ -179,18 +186,22 @@ Examples:
     if args.parallel <= 1:
         # Sequential build
         for style in styles:
-            jb_font_path = args.fonts_dir / config.weight_mapping[style][0]
-            build_single_font(style, jb_font_path, cn_font_path, args.output_dir, config)
+            en_font_path = args.fonts_dir / config.weight_mapping[style][0]
+            cn_font_file = args.cn_font if args.cn_font else config.weight_mapping[style][1]
+            cn_font_path = args.fonts_dir / cn_font_file
+            build_single_font(style, en_font_path, cn_font_path, args.output_dir, config)
     else:
         # Parallel build
         with ProcessPoolExecutor(max_workers=args.parallel) as executor:
             futures = {}
             for style in styles:
-                jb_font_path = args.fonts_dir / config.weight_mapping[style][0]
+                en_font_path = args.fonts_dir / config.weight_mapping[style][0]
+                cn_font_file = args.cn_font if args.cn_font else config.weight_mapping[style][1]
+                cn_font_path = args.fonts_dir / cn_font_file
                 future = executor.submit(
                     build_single_font,
                     style,
-                    jb_font_path,
+                    en_font_path,
                     cn_font_path,
                     args.output_dir,
                     config,
