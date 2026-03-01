@@ -1,0 +1,109 @@
+name: Auto Build and Release
+
+on:
+  schedule:
+    - cron: '0 0 * * *' # Daily at UTC 00:00
+  workflow_dispatch:
+    inputs:
+      force_build:
+        description: 'Force build (skip version check)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      need_build: ${{ steps.check.outputs.NEED_BUILD }}
+      maple_version: ${{ steps.check.outputs.MAPLE_VERSION }}
+      lxgw_version: ${{ steps.check.outputs.LXGW_VERSION }}
+      maple_url: ${{ steps.check.outputs.MAPLE_DOWNLOAD_URL }}
+      lxgw_url: ${{ steps.check.outputs.LXGW_DOWNLOAD_URL }}
+      release_tag: ${{ steps.check.outputs.RELEASE_TAG }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Check upstream releases
+        id: check
+        run: python scripts/check_upstream.py >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FORCE_BUILD: ${{ inputs.force_build || 'false' }}
+
+  build:
+    needs: check
+    if: needs.check.outputs.need_build == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install system dependencies
+        run: sudo apt-get update && sudo apt-get install -y p7zip-full
+
+      - name: Download Maple Mono NF
+        run: |
+          curl -L -o maple-nf.zip "${{ needs.check.outputs.maple_url }}"
+          unzip -o maple-nf.zip -d /tmp/maple-nf
+          # Copy the 4 NF font files we need
+          cp /tmp/maple-nf/MapleMono-NF-Regular.ttf fonts/
+          cp /tmp/maple-nf/MapleMono-NF-Medium.ttf fonts/
+          cp /tmp/maple-nf/MapleMono-NF-Italic.ttf fonts/
+          cp /tmp/maple-nf/MapleMono-NF-MediumItalic.ttf fonts/
+
+      - name: Download LXGW Bright Code
+        run: |
+          curl -L -o lxgw.7z "${{ needs.check.outputs.lxgw_url }}"
+          7z x lxgw.7z -o/tmp/lxgw -y
+          # Copy the 4 GB font files we need
+          find /tmp/lxgw -name "LXGWBrightGB-Regular.ttf" -exec cp {} fonts/ \;
+          find /tmp/lxgw -name "LXGWBrightGB-Medium.ttf" -exec cp {} fonts/ \;
+          find /tmp/lxgw -name "LXGWBrightGB-Italic.ttf" -exec cp {} fonts/ \;
+          find /tmp/lxgw -name "LXGWBrightGB-MediumItalic.ttf" -exec cp {} fonts/ \;
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v4
+
+      - name: Install dependencies and build
+        run: |
+          uv sync
+          uv run python build.py --parallel 4
+
+      - name: Package fonts
+        run: |
+          cd output/fonts
+          zip -r "../../MapleBright-${{ needs.check.outputs.release_tag }}.zip" *.ttf
+
+      - name: Create Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ needs.check.outputs.release_tag }}"
+          gh release create "$TAG" \
+            --title "MapleBright $TAG" \
+            --notes "$(cat <<'EOF'
+          ## MapleBright ${{ needs.check.outputs.release_tag }}
+
+          Auto-built from upstream font releases:
+          - **Maple Mono NF**: ${{ needs.check.outputs.maple_version }}
+          - **LXGW Bright Code GB**: ${{ needs.check.outputs.lxgw_version }}
+
+          ### Font Files
+          - `MapleBright-Regular.ttf`
+          - `MapleBright-Medium.ttf`
+          - `MapleBright-Italic.ttf`
+          - `MapleBright-MediumItalic.ttf`
+          EOF
+          )" \
+            output/fonts/*.ttf \
+            "MapleBright-${TAG}.zip"
