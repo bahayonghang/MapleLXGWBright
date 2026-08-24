@@ -1,0 +1,57 @@
+# MapleBright Build Configuration
+
+# Font metadata
+font:
+  family_name: "MapleBright"
+  version: "1.0"
+  author: "bahayonghang"
+  copyright: "Copyright (c) 2024 bahayonghang"
+  description: "Maple Mono NF + LXGW Bright GB merged font with 2:1 CJK ratio. English from Maple Mono, CJK from LXGW Bright."
+  url: "https://github.com/bahayonghang/MapleLXGWBright"
+  license: "This font is licensed under the SIL Open Font License, Version 1.1. Maple Mono: OFL-1.1, LXGW Bright: OFL-1.1, Nerd Fonts: MIT."
+  license_url: "https://openfontlicense.org"
+
+# Source fonts directory
+fonts_dir: "fonts"
+
+# Styles configuration
+# Each style maps: en_font (English), cn_font (CJK), display_name (metadata)
+# Bold/BoldItalic CJK uses Medium because LXGW Bright GB has no Bold file.
+styles:
+  Regular:
+    en_font: "MapleMono-NF-Regular.ttf"
+    cn_font: "LXGWBrightGB-Regular.ttf"
+    display_name: "Regular"
+  Italic:
+    en_font: "MapleMono-NF-Italic.ttf"
+    cn_font: "LXGWBrightGB-Italic.ttf"
+    display_name: "Italic"
+  Medium:
+    en_font: "MapleMono-NF-Medium.ttf"
+    cn_font: "LXGWBrightGB-Medium.ttf"
+    display_name: "Medium"
+  MediumItalic:
+    en_font: "MapleMono-NF-MediumItalic.ttf"
+    cn_font: "LXGWBrightGB-MediumItalic.ttf"
+    display_name: "Medium Italic"
+  Bold:
+    en_font: "MapleMono-NF-Bold.ttf"
+    cn_font: "LXGWBrightGB-Medium.ttf"
+    display_name: "Bold"
+  BoldItalic:
+    en_font: "MapleMono-NF-BoldItalic.ttf"
+    cn_font: "LXGWBrightGB-MediumItalic.ttf"
+    display_name: "Bold Italic"
+
+# Build options
+build:
+  styles: "Regular,Medium,Italic,MediumItalic"
+  output_dir: "output/fonts"
+  parallel: 1
+
+# Glyph width configuration (2:1 ratio)
+width:
+  en_width: 600
+  cn_width: 1200
+  # CJK visual scale factor (1.0 = no extra scaling, 1.02 = 2% larger)
+  visual_scale: 1.02

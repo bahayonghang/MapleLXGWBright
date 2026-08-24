@@ -1,7 +1,7 @@
 """Font configuration for JetBrainsLxgwNerdMono."""
 
-from dataclasses import dataclass, field
-from typing import Dict, Tuple
+from dataclasses import dataclass
+from typing import Tuple
 
 
 @dataclass
@@ -12,6 +12,9 @@ class FontConfig:
     family_name: str = "MapleBright"
     family_name_compact: str = "MapleBright"
     version: str = "1.0"
+
+    # CJK visual scale factor (1.0 = no extra scaling, 1.02 = 2% larger)
+    visual_scale: float = 1.02
 
     # Glyph width configuration (2:1 ratio)
     en_width: int = 600  # English character width
@@ -38,19 +41,3 @@ class FontConfig:
         (0x3300, 0x33FF),  # CJK Compatibility
         (0xFE30, 0xFE4F),  # CJK Compatibility Forms
     )
-
-    # Weight mapping: style -> (en_source_file, cn_source_file, display_name)
-    weight_mapping: Dict[str, Tuple[str, str, str]] = field(default_factory=dict)
-
-    def __post_init__(self):
-        if not self.weight_mapping:
-            self.weight_mapping = {
-                "Regular": ("MapleMono-NF-Regular.ttf", "LXGWBrightGB-Regular.ttf", "Regular"),
-                "Medium": ("MapleMono-NF-Medium.ttf", "LXGWBrightGB-Medium.ttf", "Medium"),
-                "Italic": ("MapleMono-NF-Italic.ttf", "LXGWBrightGB-Italic.ttf", "Italic"),
-                "MediumItalic": (
-                    "MapleMono-NF-MediumItalic.ttf",
-                    "LXGWBrightGB-MediumItalic.ttf",
-                    "Medium Italic",
-                ),
-            }
