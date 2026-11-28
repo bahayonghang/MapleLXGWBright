@@ -13,6 +13,7 @@ Forked from [lvbibir/JetBrainsLxgwNerdMono](https://github.com/lvbibir/JetBrains
 - NerdFont icons preserved and scaled to match CJK width
   - Powerline symbols (U+E0A0-U+E0DF) maintain original vertical bounds for proper terminal alignment
   - Regular icons scaled 1.4x and vertically centered
+- Progress-bar parallelograms `▰▱` (U+25B0/U+25B1) drawn to fill one cell for terminal status lines (`bar_glyphs` in `config.yaml`)
 - Perfect 2:1 width ratio (CJK 1200, English 600 FUnit)
 - Default styles: Regular, Medium, Italic, MediumItalic
 - Optional Bold / BoldItalic (CJK falls back to Medium)

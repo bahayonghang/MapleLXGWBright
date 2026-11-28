@@ -55,3 +55,14 @@ width:
   cn_width: 1200
   # CJK visual scale factor (1.0 = no extra scaling, 1.02 = 2% larger)
   visual_scale: 1.02
+
+# Progress-bar parallelograms (U+25B0 filled / U+25B1 hollow) for terminal status lines.
+# Units are font units (UPM 1000, cell width 600). The shape spans one cell, sits on the
+# baseline, and leans right by `slant`; `stroke: 0` matches the style's "|" stem width.
+bar_glyphs:
+  enabled: true
+  bottom: 0
+  top: 480
+  slant: 100
+  margin: 8
+  stroke: 0

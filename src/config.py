@@ -20,6 +20,15 @@ class FontConfig:
     en_width: int = 600  # English character width
     cn_width: int = 1200  # CJK character width (2x)
 
+    # Progress-bar parallelograms U+25B0/U+25B1. Neither source font ships them, so terminals
+    # fall back to a font whose shape is ~280 units tall; these fill the cell like agybar's bar.
+    bar_glyphs: bool = True
+    bar_bottom: int = 0  # baseline-aligned like the reference rendering
+    bar_top: int = 480  # ~65% of digit height; one cell cannot hold a taller block without looking narrow
+    bar_slant: int = 100  # horizontal lean; 0.21 of height matches the reference shape
+    bar_margin: int = 8  # inset from each cell edge so neighbors keep a slanted gap
+    bar_stroke: int = 0  # hollow outline thickness; 0 = match the style's U+007C stem
+
     # CJK Unicode ranges
     cjk_ranges: Tuple[Tuple[int, int], ...] = (
         (0x4E00, 0x9FFF),  # CJK Unified Ideographs

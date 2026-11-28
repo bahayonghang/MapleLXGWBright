@@ -13,6 +13,7 @@ Maple Mono NF + LXGW Bright GB = 2:1 中英文等宽字体
 - 保留 NerdFont 图标并缩放至与中文等宽
   - Powerline 符号 (U+E0A0-U+E0DF) 保持原始垂直边界, 确保终端中正确对齐
   - 普通图标缩放 1.4 倍并垂直居中
+- 进度条斜方块 `▰▱` (U+25B0/U+25B1) 按单格宽度绘制, 用于终端状态栏 (`config.yaml` 中的 `bar_glyphs`)
 - 完美 2:1 宽度比例 (中文 1200, 英文 600 FUnit)
 - 默认字重: Regular, Medium, Italic, MediumItalic
 - 可选 Bold / BoldItalic（中文回退到 Medium）

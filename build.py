@@ -27,6 +27,7 @@ import yaml
 sys.path.insert(0, str(Path(__file__).parent))
 
 from src.config import FontConfig
+from src.bar_glyphs import add_bar_glyphs
 from src.merge import merge_fonts, center_cjk_glyphs, scale_nerd_icons
 from src.utils import update_font_names, verify_glyph_width
 
@@ -109,6 +110,10 @@ def build_single_font(
     # Center CJK glyphs
     print("  Centering CJK glyphs...")
     center_cjk_glyphs(merged_font, config)
+
+    # Draw progress-bar parallelograms
+    print("  Drawing bar glyphs...")
+    add_bar_glyphs(merged_font, config)
 
     # Update font names
     postscript_name = f"{config.family_name_compact}-{style}"
@@ -233,6 +238,13 @@ Configuration priority: CLI args > config.yaml > defaults
     en_width = get_config_value(yaml_config, "width", "en_width", default=600)
     cn_width = get_config_value(yaml_config, "width", "cn_width", default=1200)
     visual_scale = get_config_value(yaml_config, "width", "visual_scale", default=1.02)
+    bar_defaults = FontConfig()
+    bar_glyphs = get_config_value(yaml_config, "bar_glyphs", "enabled", default=bar_defaults.bar_glyphs)
+    bar_bottom = get_config_value(yaml_config, "bar_glyphs", "bottom", default=bar_defaults.bar_bottom)
+    bar_top = get_config_value(yaml_config, "bar_glyphs", "top", default=bar_defaults.bar_top)
+    bar_slant = get_config_value(yaml_config, "bar_glyphs", "slant", default=bar_defaults.bar_slant)
+    bar_margin = get_config_value(yaml_config, "bar_glyphs", "margin", default=bar_defaults.bar_margin)
+    bar_stroke = get_config_value(yaml_config, "bar_glyphs", "stroke", default=bar_defaults.bar_stroke)
 
     # Font metadata for name table
     metadata = {
@@ -252,6 +264,12 @@ Configuration priority: CLI args > config.yaml > defaults
         visual_scale=visual_scale,
         en_width=en_width,
         cn_width=cn_width,
+        bar_glyphs=bar_glyphs,
+        bar_bottom=bar_bottom,
+        bar_top=bar_top,
+        bar_slant=bar_slant,
+        bar_margin=bar_margin,
+        bar_stroke=bar_stroke,
     )
 
     # Parse styles to build
