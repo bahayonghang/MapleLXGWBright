@@ -118,7 +118,7 @@ docker run --rm \
 
 ### LXGW Bright GB
 
-从 [LxgwBright-Code 发布页面](https://github.com/lxgw/LxgwBright-Code/releases) 下载 `LxgwBrightCodeGB.7z`，解压后放置以下文件:
+从 [LxgwBright 发布页面](https://github.com/lxgw/LxgwBright/releases) 下载 `LXGWBrightGB.7z`，解压后放置以下文件:
 
 - `LXGWBrightGB-Regular.ttf`
 - `LXGWBrightGB-Medium.ttf`
@@ -302,7 +302,7 @@ styles:
 - [lvbibir/JetBrainsLxgwNerdMono](https://github.com/lvbibir/JetBrainsLxgwNerdMono): 本仓库合并流水线的上游
 - [maple-font](https://github.com/subframe7536/maple-font): 英文字源与实现参考
 - [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts): 提供了丰富的开发者图标
-- [LXGW Bright](https://github.com/lxgw/LxgwBright-Code): 中文字源
+- [LXGW Bright](https://github.com/lxgw/LxgwBright): 中文字源
 - [cn-font-split](https://github.com/KonghaYao/cn-font-split): 强大的 Web 字体分包工具
 
 ## 许可证

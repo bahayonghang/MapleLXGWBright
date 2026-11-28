@@ -7,10 +7,10 @@ release tag, and outputs whether a new build is needed.
 Output format (GitHub Actions compatible):
     NEED_BUILD=true|false
     MAPLE_VERSION=v7.9
-    LXGW_VERSION=v2.822
+    LXGW_VERSION=26.10.22
     MAPLE_DOWNLOAD_URL=https://...
     LXGW_DOWNLOAD_URL=https://...
-    RELEASE_TAG=v7.9-2.822
+    RELEASE_TAG=v7.9-26.10.22
 """
 
 import json
@@ -22,11 +22,13 @@ import urllib.error
 
 # Upstream repositories
 MAPLE_REPO = "subframe7536/maple-font"
-LXGW_REPO = "lxgw/LxgwBright-Code"
+# LXGW Bright GB (with Medium weights), not LxgwBright-Code: the Code archive ships
+# LXGWBrightCodeGB-* files without Medium, so the build would find nothing to copy.
+LXGW_REPO = "lxgw/LxgwBright"
 
 # Expected asset name patterns
 MAPLE_ASSET_NAME = "MapleMono-NF.zip"
-LXGW_ASSET_NAME = "LxgwBrightCodeGB.7z"
+LXGW_ASSET_NAME = "LXGWBrightGB.7z"
 
 
 def github_api_get(url: str) -> dict:
@@ -143,7 +145,7 @@ def main():
     lxgw_version = normalize_version(lxgw_tag)
 
     print(f"  Maple Mono NF latest: {maple_tag}", file=sys.stderr)
-    print(f"  LXGW Bright Code latest: {lxgw_tag}", file=sys.stderr)
+    print(f"  LXGW Bright GB latest: {lxgw_tag}", file=sys.stderr)
 
     # Find download URLs
     maple_url = find_asset_url(maple_release, MAPLE_ASSET_NAME)

@@ -22,9 +22,9 @@ config.yaml     merge_fonts → scale_nerd_icons      └─> split.py ──> o
 2. `src/merge.py::merge_fonts` deep-copies CJK glyph outlines from the CN font into the EN base (base wins on name collisions), scales coordinates (`upm_scale * visual_scale`), sets 1200-unit advances, patches **all** Unicode `cmap` subtables (Office reads format=4), `hmtx`/`maxp`/`hhea`, and merges OS/2 Unicode/code-page ranges. Then `scale_nerd_icons` widens PUA icons (×1.4, centered) except Powerline `U+E0A0–U+E0DF` (width only). `center_cjk_glyphs` centers wide CJK outlines and side-aligns paired punctuation.
 3. `src/utils.py::update_font_names` rewrites name-table IDs from YAML metadata (English + zh-CN lang IDs); `verify_glyph_width` checks every advance against `[0, 600, 1200]` but callers downgrade failures to printed warnings — a width violation does not fail the build or CI.
 4. `split.py` shells out to globally installed `cn-font-split run -i <ttf> -o <dir>`, post-processes generated CSS with `local()` fallbacks, aggregates into `all.css`. Per-file errors are logged and skipped.
-5. `scripts/check_upstream.py` compares upstream release tags (`subframe7536/maple-font`, `lxgw/LxgwBright-Code`) against this repo's latest `v{maple}-{lxgw}` tag and emits GitHub Actions `KEY=VALUE` lines (`NEED_BUILD`, `MAPLE_VERSION`, `LXGW_VERSION`, `*_DOWNLOAD_URL`, `RELEASE_TAG`) on stdout. Configured only by env vars (`GH_TOKEN`/`GITHUB_TOKEN`, `GITHUB_REPOSITORY`, `FORCE_BUILD=true`); no CLI flags.
+5. `scripts/check_upstream.py` compares upstream release tags (`subframe7536/maple-font`, `lxgw/LxgwBright`) against this repo's latest `v{maple}-{lxgw}` tag and emits GitHub Actions `KEY=VALUE` lines (`NEED_BUILD`, `MAPLE_VERSION`, `LXGW_VERSION`, `*_DOWNLOAD_URL`, `RELEASE_TAG`) on stdout. Configured only by env vars (`GH_TOKEN`/`GITHUB_TOKEN`, `GITHUB_REPOSITORY`, `FORCE_BUILD=true`); no CLI flags.
 
-CI downloads `LXGWBrightGB-*.ttf` from `lxgw/LxgwBright-Code`. Bold/BoldItalic exist in `config.yaml` (CJK falls back to Medium) but are not in the default build or CI copy list.
+CI downloads `LXGWBrightGB-*.ttf` from `lxgw/LxgwBright` (`LXGWBrightGB.7z`) and fails if any of the four is missing. `lxgw/LxgwBright-Code` ships `LXGWBrightCodeGB-*` without Medium, so it is not a valid source. Bold/BoldItalic exist in `config.yaml` (CJK falls back to Medium) but are not in the default build or CI copy list.
 
 ## Key Directories
 
@@ -89,7 +89,7 @@ CLI flags (verified): `build.py` takes `--config` (default `config.yaml`), `--st
 **No formal test framework**: no test files, no pytest/unittest config, no dev dependency group, no lint/test CI jobs. QA mechanisms that do exist:
 
 1. **Build-time width check (soft)** — `verify_glyph_width` (`src/utils.py:123`) runs after each style inside `build.py` but its `ValueError` is caught and printed as a warning only. Treat width violations as real defects; they will not fail builds.
-2. **Upstream check** — `python scripts/check_upstream.py`; exits 1 on API errors or missing expected assets (`MapleMono-NF.zip`, `LXGWBrightCodeGB.7z`).
+2. **Upstream check** — `python scripts/check_upstream.py`; exits 1 on API errors or missing expected assets (`MapleMono-NF.zip`, `LXGWBrightGB.7z`).
 3. **CI gate** — nightly cron `0 0 * * *` plus `workflow_dispatch` with `force_build`; releases only when upstream versions changed.
 4. **Manual visual verification (primary correctness check)** — after building, serve repo root over HTTP and confirm vertical bars align across Latin/CJK/punctuation/icon rows in `verify-2-1.html` (desktop TTFs) and `verify-2-1-split.html` (web fonts; HTTP server required due to CORS). Reference rendering: `resources/2-1.png`.
 

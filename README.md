@@ -118,7 +118,7 @@ Optional Bold styles also need:
 
 ### LXGW Bright GB
 
-Download `LxgwBrightCodeGB.7z` from [LxgwBright-Code releases](https://github.com/lxgw/LxgwBright-Code/releases), extract and place these files:
+Download `LXGWBrightGB.7z` from [LxgwBright releases](https://github.com/lxgw/LxgwBright/releases), extract and place these files:
 
 - `LXGWBrightGB-Regular.ttf`
 - `LXGWBrightGB-Medium.ttf`
@@ -302,7 +302,7 @@ options:
 - [lvbibir/JetBrainsLxgwNerdMono](https://github.com/lvbibir/JetBrainsLxgwNerdMono): Merge pipeline this fork is based on
 - [maple-font](https://github.com/subframe7536/maple-font): Source English font and implementation reference
 - [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts): Developer icons
-- [LXGW Bright](https://github.com/lxgw/LxgwBright-Code): Source CJK font
+- [LXGW Bright](https://github.com/lxgw/LxgwBright): Source CJK font
 - [cn-font-split](https://github.com/KonghaYao/cn-font-split): Web font splitting tool
 
 ## License

@@ -54,7 +54,8 @@ Rules:
 API with `urllib.request` (no requests/httpx dependency):
 
 - `subframe7536/maple-font`, asset `MapleMono-NF.zip`
-- `lxgw/LxgwBright-Code`, asset `LxgwBrightCodeGB.7z`
+- `lxgw/LxgwBright`, asset `LXGWBrightGB.7z` (not `LxgwBright-Code`, whose archive
+  has `LXGWBrightCodeGB-*` files and no Medium weight)
 
 Auth uses the `GH_TOKEN` or `GITHUB_TOKEN` env var
 (`scripts/check_upstream.py:42-44`). Our release tag encodes both upstream

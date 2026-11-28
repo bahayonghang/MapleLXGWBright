@@ -49,7 +49,7 @@ jobs:
 
       - name: Download Maple Mono NF
         run: |
-          curl -L -o maple-nf.zip "${{ needs.check.outputs.maple_url }}"
+          curl -fL -o maple-nf.zip "${{ needs.check.outputs.maple_url }}"
           unzip -o maple-nf.zip -d /tmp/maple-nf
           # Copy the 4 NF font files we need
           cp /tmp/maple-nf/MapleMono-NF-Regular.ttf fonts/
@@ -57,15 +57,20 @@ jobs:
           cp /tmp/maple-nf/MapleMono-NF-Italic.ttf fonts/
           cp /tmp/maple-nf/MapleMono-NF-MediumItalic.ttf fonts/
 
-      - name: Download LXGW Bright Code
+      - name: Download LXGW Bright GB
         run: |
-          curl -L -o lxgw.7z "${{ needs.check.outputs.lxgw_url }}"
+          curl -fL -o lxgw.7z "${{ needs.check.outputs.lxgw_url }}"
           7z x lxgw.7z -o/tmp/lxgw -y
-          # Copy the 4 GB font files we need
-          find /tmp/lxgw -name "LXGWBrightGB-Regular.ttf" -exec cp {} fonts/ \;
-          find /tmp/lxgw -name "LXGWBrightGB-Medium.ttf" -exec cp {} fonts/ \;
-          find /tmp/lxgw -name "LXGWBrightGB-Italic.ttf" -exec cp {} fonts/ \;
-          find /tmp/lxgw -name "LXGWBrightGB-MediumItalic.ttf" -exec cp {} fonts/ \;
+          # Copy the 4 GB font files we need. `find -exec` succeeds on zero matches,
+          # so a missing file must fail here instead of silently keeping stale fonts.
+          for style in Regular Medium Italic MediumItalic; do
+            src=$(find /tmp/lxgw -name "LXGWBrightGB-${style}.ttf" -print -quit)
+            if [ -z "$src" ]; then
+              echo "::error::LXGWBrightGB-${style}.ttf not found in $(basename "${{ needs.check.outputs.lxgw_url }}")"
+              exit 1
+            fi
+            cp "$src" fonts/
+          done
 
       - uses: actions/setup-python@v5
         with:
@@ -96,7 +101,7 @@ jobs:
 
           Auto-built from upstream font releases:
           - **Maple Mono NF**: ${{ needs.check.outputs.maple_version }}
-          - **LXGW Bright Code GB**: ${{ needs.check.outputs.lxgw_version }}
+          - **LXGW Bright GB**: ${{ needs.check.outputs.lxgw_version }}
 
           ### Font Files
           - `MapleBright-Regular.ttf`
