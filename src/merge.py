@@ -81,8 +81,10 @@ def merge_fonts(
     base_glyph_names = set(base_font.getGlyphOrder())
 
     # Get CJK glyphs and cmap entries from CN font
-    cjk_glyphs = get_cjk_glyphs(cn_font, config)
     cjk_cmap = get_cjk_cmap_entries(cn_font, config)
+    # Consecutive glyph IDs let cmap format 4 encode Unicode runs compactly.
+    # Unordered IDs can overflow its 16-bit length with Maple Mono NF 8.
+    cjk_glyphs = dict.fromkeys(cjk_cmap[cp] for cp in sorted(cjk_cmap))
 
     print(f"  Found {len(cjk_glyphs)} CJK glyphs in CN font")
 
